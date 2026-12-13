@@ -116,7 +116,24 @@ function outputLabel(output) { return `Last run [${output.count}]: ${output.stat
 function showReport() {
   $("start").hidden = $("test").hidden = true; $("done").hidden = false;
   $("reason").textContent = state.reason;
-  $("summary").textContent = `${state.name}, your multiple-choice score is ${score()} of ${MCQ.length}. Coding answers will be reviewed manually. Download the report and send it to your evaluator.`;
+  const box = $("summary");
+  box.textContent = "";
+  el("p", `Candidate: ${state.name}`, box).className = "candidate";
+
+  const grid = el("div", "", box);
+  grid.className = "stats";
+  const seconds = Math.round((state.finished - state.start) / 1000);
+  [
+    ["MCQ score", `${score()} / ${MCQ.length}`],
+    ["Answered", `${state.answers.filter(a => a.trim()).length} / ${TOTAL}`],
+    ["Time taken", `${Math.floor(seconds / 60)}m ${seconds % 60}s`]
+  ].forEach(([label, value]) => {
+    const card = el("div", "", grid);
+    el("strong", value, card);
+    el("span", label, card);
+  });
+
+  el("p", "Coding answers will be reviewed manually.", box).className = "score-note";
   $("report").textContent = "";
   [...MCQ, ...CODE].forEach((q, i) => {
     el("h3", `${i + 1}. ${q[0]}`, $("report")); el("pre", answerText(i), $("report"));
@@ -148,6 +165,18 @@ $("pdf").onclick = () => {
     }
   });
   doc.save(`assessment-${state.name.replace(/\W+/g, "-")}.pdf`);
+};
+
+$("send").onclick = () => {
+  const file = `assessment-${state.name.replace(/\W+/g, "-")}.pdf`;
+  const params = new URLSearchParams({
+    view: "cm", fs: "1",
+    to: "connect.darshanparmar@gmail.com",
+    su: `Data Analysis Assessment - ${state.name}`,
+    body: `Hello,\n\n${state.name} has completed the Data Analysis Intern Assessment.\n\nThe report is attached: ${file}\n\nRegards,\n${state.name}`
+  });
+  window.open("https://mail.google.com/mail/?" + params, "_blank");
+  $("pdf").click();
 };
 
 // A saved attempt means the page was reopened: show its report, never restart.

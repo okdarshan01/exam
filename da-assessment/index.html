@@ -12,12 +12,11 @@
 <label for="name">Full name</label>
 <input id="name" maxlength="60" autocomplete="off">
 <p id="error" role="alert"></p>
-<div class="runtime-check"><span id="runtimeStatus" role="status">Preparing Python, NumPy and Pandas…</span><button id="retryRuntime" type="button" class="plain" hidden>Retry Python setup</button></div>
-<p class="runtime-note">
-    Initializing the local Python environment.
-    The assessment will be enabled when Python,
-    NumPy and Pandas are ready.
-</p>
+<div class="runtime-check">
+  <div id="spinner" class="spinner" role="img" aria-label="Loading"></div>
+  <span id="runtimeStatus" role="status" hidden></span>
+  <button id="retryRuntime" type="button" class="plain" hidden>Retry Python setup</button>
+</div>
 <button id="begin" disabled>Start assessment</button>
 </main>
 <div id="test" hidden>
@@ -37,8 +36,12 @@
 <main id="done" hidden>
 <h1>Assessment finished</h1>
 <p id="reason" role="alert"></p>
-<p id="summary"></p>
-<button id="pdf">Download PDF report</button>
+<div id="summary"></div>
+<div class="actions">
+  <button id="pdf">Download PDF report</button>
+  <button id="send">Send via Gmail</button>
+</div>
+<p class="send-note">After Gmail opens, attach the downloaded PDF and click Send.</p>
 <div id="report"></div>
 </main>
 <dialog id="confirm"><p id="confirmText"></p><button id="yes">Submit</button> <button id="no" class="plain">Keep working</button></dialog>

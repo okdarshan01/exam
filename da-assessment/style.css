@@ -45,12 +45,21 @@ i{display:inline-block;width:14px;height:14px;border:1px solid var(--line);margi
 aside #submit{width:100%}
 @media(max-width:760px){.exam{grid-template-columns:1fr;overflow:auto}.work{min-height:75vh}aside{border-left:0}}
 /* Notebook interface — Dracula editor, separate output cell. */
-.runtime-check{display:flex;align-items:center;gap:12px;background:#edf2f7;border:1px solid #d5dde6;padding:10px 12px;border-radius:6px;font-size:14px;margin-top:20px}
-.runtime-check button{padding:4px 10px;margin:0;font-size:13px}.runtime-note{font-size:13px;color:#526274;margin:6px 0 12px}
-#runtimeStatus[data-state=ready]{color:#21683f}#runtimeStatus[data-state=error]{color:#a32626}
+.runtime-check{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0;color:#a32626}
+.spinner{width:32px;height:32px;border:4px solid #d5dde6;border-top-color:#1f4e8c;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.send-note{text-align:center;font-size:14px;color:#526274}
+/* Notebook interface — Dracula editor, separate output cell. */
 .notebook{border:1px solid #44475a;border-radius:9px;overflow:hidden;background:#282a36;color:#f8f8f2;user-select:text;font:13px/1.5 system-ui,sans-serif;box-shadow:0 3px 10px #10152612}
 .notebook-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:9px 13px;background:#21222c;border-bottom:1px solid #44475a}
 .notebook-language{color:#bd93f9;font-weight:600;margin-right:auto;white-space:nowrap}.notebook button{font-size:13px;line-height:1.4;padding:6px 11px;margin:0;border-radius:5px}.notebook .run-code{background:#50fa7b;color:#183626;font-weight:650}.notebook .stop-code{background:#ff5555;color:#211820}.cell-status{font-size:12px;color:#bfc4d9}.cell-status[data-state=success]{color:#50fa7b}.cell-status[data-state=error]{color:#ff7777}.cell-status[data-state=loading]{color:#f1fa8c}
 .cell-input{display:flex;align-items:stretch;min-width:0}.cell-prompt{width:72px;flex:none;text-align:right;padding:14px 9px 0 4px;color:#bd93f9;font:12px/1.5 Consolas,monospace;background:#21222c;border-right:1px solid #44475a}.editor-area{flex:1;min-width:0}.notebook .CodeMirror{height:clamp(250px,42vh,440px);font:14px/1.55 'Consolas','Liberation Mono',monospace}.notebook .CodeMirror-lines{padding:12px 0}.notebook .CodeMirror pre{padding:0 8px;background:none;border-radius:0;white-space:pre;font:inherit;overflow:visible}.notebook .CodeMirror-gutters{border-right:1px solid #44475a}.notebook .CodeMirror-linenumber{padding:0 8px 0 4px}.notebook .CodeMirror-matchingbracket{color:#50fa7b!important;font-weight:bold}
 .output-head{background:#21222c;border-top:1px solid #44475a;padding:6px 13px;display:flex;align-items:center;justify-content:space-between;color:#aeb3c8;font-size:11px;letter-spacing:1px}.notebook .clear-output{background:transparent;color:#bfc4d9;border:1px solid #44475a;font-size:11px;letter-spacing:0}.notebook .cell-output{min-height:80px;max-height:220px;overflow:auto;margin:0;border-radius:0;background:#1e1f29;color:#f8f8f2;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:13px/1.55 Consolas,'Liberation Mono',monospace}.stderr{color:#ff7777}.notebook-foot{background:#21222c;color:#bfc4d9;padding:8px 13px;border-top:1px solid #44475a;font-size:11px}.notebook :focus-visible{outline-color:#bd93f9}
-@media(max-width:760px){.cell-prompt{width:54px;font-size:11px}.scroll{padding:16px}.notebook-toolbar{gap:6px}.notebook .CodeMirror{font-size:13px}}
+#summary{border:1px solid #d5dde6;border-radius:8px;padding:16px;margin:16px 0;text-align:center}
+.candidate{font-weight:600;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stats div{background:#f3f6f9;border-radius:6px;padding:14px 8px}
+.stats strong{display:block;font-size:1.6rem;color:#1f4e8c}
+.stats span{font-size:13px;color:#526274}
+.score-note{font-size:14px;color:#526274;margin:12px 0 0}

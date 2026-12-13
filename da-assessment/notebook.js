@@ -2,12 +2,19 @@
 const notebooks = new Map();
 let worker = null, runtimeState = 'loading', runtimeMessage = '', initTimer, running = null, runId = 0;
 const RUN_LIMIT = 15000, INIT_LIMIT = 120000;
+function updateStart() {
+  document.getElementById('begin').disabled = !document.getElementById('name').value.trim();
+}
+document.getElementById('name').addEventListener('input', updateStart);
+
 function updateRuntime(status, message) {
   runtimeState = status; runtimeMessage = message;
   const label = document.getElementById('runtimeStatus');
-  label.textContent = message; label.dataset.state = status;
+  label.textContent = message;
+  label.hidden = status !== 'error';
+  document.getElementById('spinner').hidden = status === 'ready' || status === 'error';
   document.getElementById('retryRuntime').hidden = status !== 'error';
-  document.getElementById('begin').disabled = status === 'loading';
+  updateStart();
   for (const cell of notebooks.values()) cell.updateControls();
 }
 function terminateWorker() {

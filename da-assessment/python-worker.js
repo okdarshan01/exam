@@ -25,19 +25,10 @@ async function initialize() {
             indexURL: BASE
         });
 
-        postMessage({
-            type: 'progress',
-            message: 'Loading NumPy...'
-        });
+        postMessage({ type: 'progress', message: 'Loading libraries...' });
 
-        await py.loadPackage('numpy');
-
-        postMessage({
-            type: 'progress',
-            message: 'Loading Pandas...'
-        });
-
-        await py.loadPackage('pandas');
+        // Download both together instead of one after the other
+        await py.loadPackage(['numpy', 'pandas']);
 
         // Verify that both libraries work
         py.runPython(`
