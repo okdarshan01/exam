@@ -1,0 +1,56 @@
+:root{--ink:#1c2733;--paper:#fff;--soft:#f3f6f9;--line:#d5dde6;--blue:#1f4e8c;--red:#a32626}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+#test{height:100vh;overflow:auto;background:var(--soft)}
+main{max-width:720px;margin:32px auto;padding:32px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+h1{font:600 2rem/1.2 Georgia,serif;margin-top:0}
+input#name,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;font:inherit}
+textarea{font:14px/1.5 Consolas,monospace;min-height:170px;resize:vertical}
+button{background:var(--blue);color:#fff;border:0;border-radius:4px;padding:11px 20px;font:inherit;cursor:pointer;margin-top:8px}
+button.plain{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid #7aa7e0;outline-offset:2px}
+header{position:sticky;top:0;display:flex;justify-content:space-between;gap:12px;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+#timer{font-variant-numeric:tabular-nums}#timer.low,#error,#reason{color:var(--red)}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0 0 24px;padding:0 0 24px;min-width:0;user-select:none}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+label.opt{display:block;padding:6px 0;cursor:pointer}
+pre{background:var(--soft);padding:12px;border-radius:4px;overflow-x:auto;white-space:pre-wrap;font:14px/1.5 Consolas,monospace}
+dialog{border:1px solid var(--line);border-radius:6px;max-width:360px}
+
+body:has(#start:not([hidden])){min-height:100vh;display:grid;place-items:center}
+#start{width:min(720px,calc(100% - 32px))}
+#begin{display:block;margin:8px auto 0}
+#test{display:flex;flex-direction:column;overflow:hidden}
+header{background:#14304f;color:#fff;align-items:center}
+#timer{background:#fff;color:var(--ink);padding:2px 12px;border-radius:4px;margin-left:8px}#timer.low{color:var(--red)}
+.exam{flex:1;display:grid;grid-template-columns:1fr 280px;min-height:0}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff}
+.scroll{flex:1;overflow:auto;padding:24px 32px}
+fieldset{border:0;margin:0;padding:0}legend{width:100%;border-bottom:1px solid var(--line);padding-bottom:8px}
+.question{font-size:1.1rem}
+label.opt{border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:8px}
+label.opt:has(:checked){border-color:var(--blue);background:#eaf1fa}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 32px 16px;border-top:1px solid var(--line)}
+#next{margin-left:auto}button:disabled{opacity:.4;cursor:default}button.mark{background:#6b4a9e}
+aside{padding:16px;border-left:1px solid var(--line);overflow:auto}
+#palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#palette button{padding:8px 0;margin:0;background:#fff;color:var(--ink);border:1px solid var(--line)}
+#palette button.seen,i.seen{background:#c0462f;color:#fff}
+#palette button.marked,i.marked{background:#6b4a9e;color:#fff}
+#palette button.ans,i.ans{background:#2e7d4f;color:#fff}
+#palette button.marked.ans,i.marked.ans{background:#6b4a9e;box-shadow:inset 0 -5px #2e7d4f}
+#palette button.current{outline:3px solid #e0a12b}
+.legend{list-style:none;padding:0;font-size:14px}
+i{display:inline-block;width:14px;height:14px;border:1px solid var(--line);margin-right:8px;vertical-align:middle}
+aside #submit{width:100%}
+@media(max-width:760px){.exam{grid-template-columns:1fr;overflow:auto}.work{min-height:75vh}aside{border-left:0}}
+/* Notebook interface — Dracula editor, separate output cell. */
+.runtime-check{display:flex;align-items:center;gap:12px;background:#edf2f7;border:1px solid #d5dde6;padding:10px 12px;border-radius:6px;font-size:14px;margin-top:20px}
+.runtime-check button{padding:4px 10px;margin:0;font-size:13px}.runtime-note{font-size:13px;color:#526274;margin:6px 0 12px}
+#runtimeStatus[data-state=ready]{color:#21683f}#runtimeStatus[data-state=error]{color:#a32626}
+.notebook{border:1px solid #44475a;border-radius:9px;overflow:hidden;background:#282a36;color:#f8f8f2;user-select:text;font:13px/1.5 system-ui,sans-serif;box-shadow:0 3px 10px #10152612}
+.notebook-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:9px 13px;background:#21222c;border-bottom:1px solid #44475a}
+.notebook-language{color:#bd93f9;font-weight:600;margin-right:auto;white-space:nowrap}.notebook button{font-size:13px;line-height:1.4;padding:6px 11px;margin:0;border-radius:5px}.notebook .run-code{background:#50fa7b;color:#183626;font-weight:650}.notebook .stop-code{background:#ff5555;color:#211820}.cell-status{font-size:12px;color:#bfc4d9}.cell-status[data-state=success]{color:#50fa7b}.cell-status[data-state=error]{color:#ff7777}.cell-status[data-state=loading]{color:#f1fa8c}
+.cell-input{display:flex;align-items:stretch;min-width:0}.cell-prompt{width:72px;flex:none;text-align:right;padding:14px 9px 0 4px;color:#bd93f9;font:12px/1.5 Consolas,monospace;background:#21222c;border-right:1px solid #44475a}.editor-area{flex:1;min-width:0}.notebook .CodeMirror{height:clamp(250px,42vh,440px);font:14px/1.55 'Consolas','Liberation Mono',monospace}.notebook .CodeMirror-lines{padding:12px 0}.notebook .CodeMirror pre{padding:0 8px;background:none;border-radius:0;white-space:pre;font:inherit;overflow:visible}.notebook .CodeMirror-gutters{border-right:1px solid #44475a}.notebook .CodeMirror-linenumber{padding:0 8px 0 4px}.notebook .CodeMirror-matchingbracket{color:#50fa7b!important;font-weight:bold}
+.output-head{background:#21222c;border-top:1px solid #44475a;padding:6px 13px;display:flex;align-items:center;justify-content:space-between;color:#aeb3c8;font-size:11px;letter-spacing:1px}.notebook .clear-output{background:transparent;color:#bfc4d9;border:1px solid #44475a;font-size:11px;letter-spacing:0}.notebook .cell-output{min-height:80px;max-height:220px;overflow:auto;margin:0;border-radius:0;background:#1e1f29;color:#f8f8f2;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;font:13px/1.55 Consolas,'Liberation Mono',monospace}.stderr{color:#ff7777}.notebook-foot{background:#21222c;color:#bfc4d9;padding:8px 13px;border-top:1px solid #44475a;font-size:11px}.notebook :focus-visible{outline-color:#bd93f9}
+@media(max-width:760px){.cell-prompt{width:54px;font-size:11px}.scroll{padding:16px}.notebook-toolbar{gap:6px}.notebook .CodeMirror{font-size:13px}}

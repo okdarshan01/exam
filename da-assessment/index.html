@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Analysis Intern Assessment</title><link rel="stylesheet" href="lib/codemirror/lib/codemirror.css"><link rel="stylesheet" href="lib/codemirror/theme/dracula.css"><link rel="stylesheet" href="style.css"></head><body>
+<main id="start">
+<h1>Data Analysis<br>Intern Assessment</h1>
+<p>10 questions: 7 multiple choice and 3 coding. You have 30 minutes.</p>
+<ul>
+<li>The test opens in full screen.</li>
+<li>It ends immediately if you press Esc, leave full screen, switch tabs or switch windows.</li>
+<li>Refreshing or closing the page also ends it. You get one attempt.</li>
+<li>Turn off notifications before you begin.</li>
+</ul>
+<label for="name">Full name</label>
+<input id="name" maxlength="60" autocomplete="off">
+<p id="error" role="alert"></p>
+<div class="runtime-check"><span id="runtimeStatus" role="status">Preparing Python, NumPy and Pandas…</span><button id="retryRuntime" type="button" class="plain" hidden>Retry Python setup</button></div>
+<p class="runtime-note">
+    Initializing the local Python environment.
+    The assessment will be enabled when Python,
+    NumPy and Pandas are ready.
+</p>
+<button id="begin" disabled>Start assessment</button>
+</main>
+<div id="test" hidden>
+<header><span>Data Analysis Assessment</span><span id="who"></span><strong>Time left <span id="timer">30:00</span></strong></header>
+<div class="exam">
+<section class="work">
+<div class="scroll"><form id="form"></form></div>
+<nav><button id="prev" class="plain">Previous</button><button id="clear" class="plain">Clear response</button><button id="mark" class="mark">Mark for review &amp; next</button><button id="next">Save &amp; next</button></nav>
+</section>
+<aside>
+<p id="count"></p><div id="palette"></div>
+<ul class="legend"><li><i></i>Not visited</li><li><i class="seen"></i>Not answered</li><li><i class="ans"></i>Answered</li><li><i class="marked"></i>Marked for review</li><li><i class="marked ans"></i>Answered and marked</li></ul>
+<button id="submit">Submit assessment</button>
+</aside>
+</div>
+</div>
+<main id="done" hidden>
+<h1>Assessment finished</h1>
+<p id="reason" role="alert"></p>
+<p id="summary"></p>
+<button id="pdf">Download PDF report</button>
+<div id="report"></div>
+</main>
+<dialog id="confirm"><p id="confirmText"></p><button id="yes">Submit</button> <button id="no" class="plain">Keep working</button></dialog>
+<script src="lib/jspdf.umd.min.js"></script><script src="lib/codemirror/lib/codemirror.js"></script><script src="lib/codemirror/mode/python/python.js"></script><script src="lib/codemirror/addon/edit/closebrackets.js"></script><script src="lib/codemirror/addon/edit/matchbrackets.js"></script><script src="questions.js"></script><script src="notebook.js"></script><script src="app.js"></script>
+</body></html>
