@@ -1,8 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data Analysis Intern Assessment</title><link rel="stylesheet" href="lib/codemirror/lib/codemirror.css"><link rel="stylesheet" href="lib/codemirror/theme/dracula.css"><link rel="stylesheet" href="style.css"></head><body>
 <main id="start">
-<h1>Data Analysis<br>Intern Assessment</h1>
-<p>10 questions: 7 multiple choice and 3 coding. You have 30 minutes.</p>
+<div class="assessment-heading">
+    <h1>
+        Data Analysis<br>
+        Intern Assessment
+    </h1>
+    <img
+        src="./assets/exotic-infotech-logo.png"
+        alt="Exotic Infotech"
+        class="company-logo"
+    >
+</div>
+<p>
+    20 questions: 15 multiple choice, 3 coding,
+    1 arrange-the-steps question and 1 match-the-columns question.
+    You have 30 minutes.
+</p>
 <ul>
 <li>The test opens in full screen.</li>
 <li>It ends immediately if you press Esc, leave full screen, switch tabs or switch windows.</li>
@@ -12,12 +26,25 @@
 <label for="name">Full name</label>
 <input id="name" maxlength="60" autocomplete="off">
 <p id="error" role="alert"></p>
-<div class="runtime-check">
-  <div id="spinner" class="spinner" role="img" aria-label="Loading"></div>
-  <span id="runtimeStatus" role="status" hidden></span>
-  <button id="retryRuntime" type="button" class="plain" hidden>Retry Python setup</button>
+<div class="runtime-check" id="runtimeLoader">
+    <span id="runtimeStatus" role="status" aria-live="polite">
+        Preparing assessment environment
+    </span>
+    <span class="loading-dots" aria-hidden="true">
+        <span>.</span><span>.</span><span>.</span>
+    </span>
+    <button
+        id="retryRuntime"
+        type="button"
+        class="plain"
+        hidden
+    >
+        Retry setup
+    </button>
 </div>
-<button id="begin" disabled>Start assessment</button>
+<button id="begin" disabled>
+    Start assessment
+</button>
 </main>
 <div id="test" hidden>
 <header><span>Data Analysis Assessment</span><span id="who"></span><strong>Time left <span id="timer">30:00</span></strong></header>

@@ -3,17 +3,36 @@ const notebooks = new Map();
 let worker = null, runtimeState = 'loading', runtimeMessage = '', initTimer, running = null, runId = 0;
 const RUN_LIMIT = 15000, INIT_LIMIT = 120000;
 function updateStart() {
-  document.getElementById('begin').disabled = !document.getElementById('name').value.trim();
+  document.getElementById('begin').disabled =
+      !document.getElementById('name').value.trim() ||
+      runtimeState === 'loading';
 }
 document.getElementById('name').addEventListener('input', updateStart);
 
 function updateRuntime(status, message) {
   runtimeState = status; runtimeMessage = message;
+  const loader = document.getElementById('runtimeLoader');
   const label = document.getElementById('runtimeStatus');
-  label.textContent = message;
-  label.hidden = status !== 'error';
-  document.getElementById('spinner').hidden = status === 'ready' || status === 'error';
-  document.getElementById('retryRuntime').hidden = status !== 'error';
+  const retry = document.getElementById('retryRuntime');
+  const dots = loader.querySelector('.loading-dots');
+
+  label.textContent = message.replace(/[.…]+$/, '');
+  label.dataset.state = status;
+
+  if (status === 'loading') {
+    loader.hidden = false;
+    dots.hidden = false;
+    retry.hidden = true;
+  } else if (status === 'ready') {
+    loader.hidden = true;
+    dots.hidden = true;
+    retry.hidden = true;
+  } else if (status === 'error') {
+    loader.hidden = false;
+    dots.hidden = true;
+    retry.hidden = false;
+  }
+
   updateStart();
   for (const cell of notebooks.values()) cell.updateControls();
 }

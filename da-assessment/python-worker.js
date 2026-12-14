@@ -13,24 +13,31 @@ function emit(text, stream = 'stdout') {
   }
 }
 async function initialize() {
-    try {
+    function progress(message) {
         postMessage({
             type: 'progress',
-            message: 'Initializing Python runtime...'
+            message
         });
+    }
+
+    try {
+        progress('Preparing assessment environment');
 
         importScripts(BASE + 'pyodide.js');
+
+        progress('Initializing Python runtime');
 
         py = await loadPyodide({
             indexURL: BASE
         });
 
-        postMessage({ type: 'progress', message: 'Loading libraries...' });
+        progress('Loading NumPy library');
+        await py.loadPackage('numpy');
 
-        // Download both together instead of one after the other
-        await py.loadPackage(['numpy', 'pandas']);
+        progress('Loading Pandas library');
+        await py.loadPackage('pandas');
 
-        // Verify that both libraries work
+        progress('Verifying Python environment');
         py.runPython(`
 import numpy as np
 import pandas as pd
